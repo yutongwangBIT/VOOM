@@ -1,0 +1,35 @@
+fr2_desk        orb_nolc      paper 0.0114  median 0.0145 [0.0123, 0.0152] n=3 failed=0  keyframes 0.0145 live inf  NOT reproduced
+fr2_desk        voom          paper 0.0080  median 0.0111 [0.0103, 0.0112] n=3 failed=0  keyframes 0.0101 live 0.0268  NOT reproduced
+fr2_desk        VOOM better than ORB-SLAM2 No LC
+fr2_person      orb_nolc      paper 0.0866  median 0.0068 [0.0058, 0.0069] n=3 failed=0  keyframes 0.0062 live inf  lower
+fr2_person      voom          paper 0.0062  median 0.0067 [0.0066, 0.0073] n=3 failed=0  keyframes 0.0061 live 0.0439  reproduced
+fr2_person      VOOM better than ORB-SLAM2 No LC
+fr3_office      orb_nolc      paper 0.0113  median 0.0151 [0.0107, 0.0182] n=3 failed=0  keyframes 0.0144 live inf  NOT reproduced
+fr3_office      voom          paper 0.0100  median 0.0107 [0.0103, 0.0118] n=3 failed=0  keyframes 0.0101 live 0.0145  reproduced
+fr3_office      VOOM better than ORB-SLAM2 No LC
+diamond_ground  orb_nolc      paper 0.1665  median 0.1611 [0.1577, 0.2064] n=3 failed=0  keyframes 0.1502 live inf  reproduced
+diamond_ground  voom          paper 0.1287  median 0.1407 [0.1307, 0.1984] n=3 failed=0  keyframes 0.1306 live 0.1470  reproduced
+diamond_ground  VOOM better than ORB-SLAM2 No LC
+diamond_head    orb_nolc      paper 0.0193  median inf [0.0155, inf] n=3 failed=2  keyframes inf live inf  NOT reproduced
+diamond_head    voom          paper 0.0125  median inf [inf, inf] n=3 failed=3  keyframes inf live inf  NOT reproduced
+diamond_head    VOOM NOT better than ORB-SLAM2 No LC
+diamond_walk    orb_nolc      paper 0.0596  median 0.0350 [0.0245, 0.0383] n=3 failed=0  keyframes 0.0353 live inf  lower
+diamond_walk    voom          paper 0.0150  median inf [0.0168, inf] n=3 failed=2  keyframes inf live inf  NOT reproduced
+diamond_walk    VOOM NOT better than ORB-SLAM2 No LC
+diamond_dji     orb_nolc      paper 0.0195  median inf [0.0160, inf] n=3 failed=2  keyframes inf live inf  NOT reproduced
+diamond_dji     voom          paper 0.0114  median inf [inf, inf] n=3 failed=3  keyframes inf live inf  NOT reproduced
+diamond_dji     VOOM NOT better than ORB-SLAM2 No LC
+VOOM rows reproduced: 3 of 7; ordering holds: 4 of 7
+
+Secondary, not judged: the same rules on the keyframes, which the authors evaluated (issue #14)
+  VOOM within tolerance on the 3 TUM sequences: 2 of 3: NOT met
+  VOOM within tolerance on at least 3 of 4 LM-Data sequences: 1 of 4: NOT met
+  VOOM better than ORB-SLAM2 No LC on at least 6 of 7 sequences: 4 of 7: NOT met
+  the same on fr2_person: met
+
+Criterion (all frames, see criterion.txt)
+  VOOM within tolerance on the 3 TUM sequences: 2 of 3: NOT met
+  VOOM within tolerance on at least 3 of 4 LM-Data sequences: 1 of 4: NOT met
+  VOOM better than ORB-SLAM2 No LC on at least 6 of 7 sequences: 4 of 7: NOT met
+  the same on fr2_person: met
+RESULT: FAIL
