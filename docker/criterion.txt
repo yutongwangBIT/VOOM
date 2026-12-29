@@ -1,0 +1,41 @@
+Pass criterion, written 2026-12-28 08:17 before the first run of any system.
+
+Sequences: the seven with detections shipped by the authors: TUM fr2_desk, fr2_person, fr3_office;
+LM-Data diamond_ground, diamond_head, diamond_walk, diamond_dji (noise-free archives; the noisy ones do not
+fit in the 10 GB download limit; the paper does not say which it used).
+Not testable: fr1_desk, fr1_desk2, fr3_teddy (detections are not in the repository). Table III is not judged.
+Methods: VOOM (repository), ORB-SLAM2 (public repository f2e6f51) and ORB-SLAM2 with loop closing off,
+all with the camera files of the VOOM repository. 5 runs per sequence and method; median, min and max reported.
+
+Primary metric: ATE RMSE (m), SE(3) alignment without scale, nearest timestamps within 0.02 s, on the refined
+trajectory of all tracked frames (System::SaveTrajectoryTUM, the same function in both code bases).
+Secondary, reported only: VOOM's own files (live pose of every frame; keyframes) and ORB-SLAM2 keyframes.
+A run with less than 95 % of the frames tracked, a crash or a timeout counts as a failed run (infinite error).
+
+Row reproduced: median within max(0.002 m, 25 %) of the paper's value (a lower value also counts, and is named).
+Ordering claim on a sequence: median of VOOM < median of ORB-SLAM2 without loop closing.
+
+success:  VOOM rows reproduced on the 3 TUM and at least 3 of 4 LM-Data sequences, and the ordering holds on at
+          least 6 of 7 sequences, fr2_person included. (If LM-Data cannot be fetched: all 3 TUM rows and orderings,
+          and the label says so.)
+partial:  VOOM runs and tracks at least one sequence, but the above is not met.
+failed:   VOOM does not build or tracks no sequence.
+not_replicable: the needed data cannot be obtained.
+
+Addition, 2026-12-28 08:56, after a smoke test (VOOM lost tracking on diamond_walk 3 of 3 times at frame 735 and on
+diamond_head 1 of 1); the criterion above is unchanged. Diagnostic outside the criterion: method voom_slow, VOOM fed
+with at least 0.15 s per frame, 3 runs on diamond_walk, diamond_head and diamond_dji, to see whether the losses come
+from the limit of two CPUs.
+
+Addition, 2026-12-28 09:38, before reading any result of the main runs: with 0.15 s per frame VOOM tracked all frames
+in 9 of 9 runs, so the losses come from this machine's two-CPU limit. The criterion is therefore evaluated twice and
+both are reported: on the runs as shipped, and on slow-fed runs of VOOM and of ORB-SLAM2 without loop closing (its
+timestamps stretched to the same 0.15 s): 5 runs on LM-Data, 3 on TUM (time). Row and ordering rules are the same.
+The label is never better than what the slow-fed runs support, and the log says which set it rests on.
+
+Correction, 2026-12-28 13:16: the 20 ORB-SLAM2 runs on diamond_head and diamond_dji were invalid (its loader kept the 16-bit
+colour images as 16 bit, VOOM's reads 8 bit; ORB-SLAM2 reset at every frame). Loader fixed at build time, runs repeated.
+
+Addition, 2026-12-29: the authors say in issue #14 of the repository that the paper uses the keyframe file
+(keyframes_poses_..._tum.txt) and evo. The criterion above stays as it is and still decides the result; summary.py now also
+prints the same rules applied to the keyframes, as a secondary result that is not judged.

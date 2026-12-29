@@ -1,0 +1,29 @@
+fr2_desk        orb           paper 0.0087  median 0.0097 [0.0082, 0.0130] n=5 failed=0  keyframes 0.0097 live inf  reproduced
+fr2_desk        orb_nolc      paper 0.0114  median 0.0118 [0.0105, 0.0152] n=5 failed=0  keyframes 0.0110 live inf  reproduced
+fr2_desk        voom          paper 0.0080  median 0.0107 [0.0092, 0.0121] n=5 failed=0  keyframes 0.0087 live 0.0230  NOT reproduced
+fr2_desk        VOOM better than ORB-SLAM2 No LC
+fr2_person      orb           paper 0.0065  median 0.0064 [0.0060, 0.0070] n=5 failed=0  keyframes 0.0063 live inf  reproduced
+fr2_person      orb_nolc      paper 0.0866  median 0.0063 [0.0059, 0.0069] n=5 failed=0  keyframes 0.0065 live inf  lower
+fr2_person      voom          paper 0.0062  median 0.0065 [0.0060, 0.0072] n=5 failed=0  keyframes 0.0060 live 0.0523  reproduced
+fr2_person      VOOM NOT better than ORB-SLAM2 No LC
+fr3_office      orb           paper 0.0107  median 0.0100 [0.0093, 0.0119] n=5 failed=0  keyframes 0.0101 live inf  reproduced
+fr3_office      orb_nolc      paper 0.0113  median 0.0141 [0.0118, 0.0202] n=5 failed=0  keyframes 0.0136 live inf  reproduced
+fr3_office      voom          paper 0.0100  median 0.0112 [0.0099, 0.0127] n=5 failed=0  keyframes 0.0108 live 0.0151  reproduced
+fr3_office      VOOM better than ORB-SLAM2 No LC
+diamond_ground  orb           paper 0.1658  median 0.1721 [0.1541, 0.1846] n=5 failed=0  keyframes 0.1597 live inf  reproduced
+diamond_ground  orb_nolc      paper 0.1665  median 0.1794 [0.1332, 0.1889] n=5 failed=0  keyframes 0.1619 live inf  reproduced
+diamond_ground  voom          paper 0.1287  median 0.1577 [0.1303, inf] n=5 failed=1  keyframes 0.1417 live 0.1601  reproduced
+diamond_ground  VOOM better than ORB-SLAM2 No LC
+diamond_head    orb           paper 0.0135  median 0.0245 [0.0128, 0.2134] n=5 failed=0  keyframes 0.0233 live inf  NOT reproduced
+diamond_head    orb_nolc      paper 0.0193  median inf [0.0286, inf] n=5 failed=4  keyframes inf live inf  NOT reproduced
+diamond_head    voom          paper 0.0125  median 0.0213 [0.0180, inf] n=5 failed=2  keyframes 0.0171 live 0.0396  NOT reproduced
+diamond_head    VOOM better than ORB-SLAM2 No LC
+diamond_walk    orb           paper 0.0213  median 0.0210 [0.0129, 0.0361] n=5 failed=0  keyframes 0.0216 live inf  reproduced
+diamond_walk    orb_nolc      paper 0.0596  median 0.0263 [0.0238, inf] n=5 failed=1  keyframes 0.0257 live inf  lower
+diamond_walk    voom          paper 0.0150  median inf [0.0156, inf] n=5 failed=4  keyframes inf live inf  NOT reproduced
+diamond_walk    VOOM NOT better than ORB-SLAM2 No LC
+diamond_dji     orb           paper 0.0132  median 0.0147 [0.0130, 0.0166] n=5 failed=0  keyframes 0.0104 live inf  reproduced
+diamond_dji     orb_nolc      paper 0.0195  median inf [inf, inf] n=5 failed=5  keyframes inf live inf  NOT reproduced
+diamond_dji     voom          paper 0.0114  median inf [inf, inf] n=5 failed=5  keyframes inf live inf  NOT reproduced
+diamond_dji     VOOM NOT better than ORB-SLAM2 No LC
+VOOM rows reproduced: 3 of 7; ordering holds: 4 of 7
